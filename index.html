@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northline — Arctic 01</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/script.js"></script>
+</head>
+<body>
+  <div class="page" id="top">
+    <header data-js="menu">
+      <a class="brand" href="#top">NORTHLINE</a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+      <nav id="nav" aria-label="Main navigation"><a href="#collection">Collection</a><a href="#lookbook">Lookbook</a><a href="#field">Field notes</a></nav>
+    </header>
+    <main>
+      <section class="hero" id="collection">
+        <div class="intro">
+          <p class="label">Winter outerwear / Series 01</p>
+          <h1>ARCTIC<br>FORM<span>01</span></h1>
+          <p class="lead">Insulated layers in glacier blue, silver and chalk.</p>
+          <a class="cta" href="#lookbook">Explore the collection ↘</a>
+        </div>
+        <img class="portrait" src="images/hero.jpg" alt="Silver hooded puffer and mirrored snow goggles">
+      </section>
+      <section class="gallery" id="lookbook" data-js="filter">
+        <div class="section-head"><div><p class="label">Lookbook / Winter edition</p><h2>New collection</h2></div>
+          <button type="button" aria-controls="filters" aria-expanded="false">Filters +</button>
+        </div>
+        <div class="filters" id="filters" hidden aria-label="Filter by colour">
+          <button class="is-active" type="button" aria-pressed="true" data-filter="all">All</button>
+          <button type="button" aria-pressed="false" data-filter="white">White</button>
+          <button type="button" aria-pressed="false" data-filter="silver">Silver</button>
+          <button type="button" aria-pressed="false" data-filter="blue">Blue</button>
+          <button type="button" aria-pressed="false" data-filter="dark">Dark</button>
+        </div>
+        <div class="grid">
+          <article class="card" data-color="white">
+            <img src="images/aurora.jpg" alt="Aurora insulated jacket in chalk" width="103" height="159">
+            <div class="caption"><h3>Aurora</h3><p>Chalk</p></div>
+          </article>
+          <article class="card" data-color="silver">
+            <img src="images/cirrus.jpg" alt="Cirrus insulated jacket in silver" width="103" height="159">
+            <div class="caption"><h3>Cirrus</h3><p>Silver</p></div>
+          </article>
+          <article class="card" data-color="dark">
+            <img src="images/traverse.jpg" alt="Traverse insulated jacket in onyx" width="103" height="159">
+            <div class="caption"><h3>Traverse</h3><p>Onyx</p></div>
+          </article>
+          <article class="card" data-color="silver">
+            <img src="images/glacier.jpg" alt="Glacier insulated jacket in mist" width="103" height="159">
+            <div class="caption"><h3>Glacier</h3><p>Mist</p></div>
+          </article>
+          <article class="card" data-color="silver">
+            <img src="images/polar.jpg" alt="Polar insulated jacket in frost" width="103" height="159">
+            <div class="caption"><h3>Polar</h3><p>Frost</p></div>
+          </article>
+          <article class="card" data-color="dark">
+            <img src="images/stealth.jpg" alt="Stealth insulated jacket in navy" width="103" height="159">
+            <div class="caption"><h3>Stealth</h3><p>Navy</p></div>
+          </article>
+          <article class="card" data-color="blue">
+            <img src="images/icefall.jpg" alt="Icefall insulated jacket in steel" width="103" height="159">
+            <div class="caption"><h3>Icefall</h3><p>Steel</p></div>
+          </article>
+          <article class="card" data-color="white">
+            <img src="images/alba.jpg" alt="Alba insulated jacket in ivory" width="103" height="159">
+            <div class="caption"><h3>Alba</h3><p>Ivory</p></div>
+          </article>
+        </div>
+      </section>
+      <section class="field" id="field">
+        <img src="images/peak.jpg" alt="Snow-covered ridge with exposed dark rock">
+        <div><p class="label">Field notes / Alpine terrain</p><h2>Above the<br>snow line.</h2>
+          <p>A study of mountain silhouettes, quilted volume and the colours of fresh snow.</p>
+          <div class="note" data-js="accordion">
+            <h3><button type="button" aria-controls="note-text" aria-expanded="false">Material notes <span aria-hidden="true">+</span></button></h3>
+            <p id="note-text" hidden>Horizontal baffles give each jacket its shape. Matte shells soften the outline, while silver finishes pick up the light.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer><a class="brand" href="#top">NORTHLINE ↑</a><small lang="ru" data-js-status>Проверяем подключение…</small></footer>
+  </div>
+</body>
+</html>
