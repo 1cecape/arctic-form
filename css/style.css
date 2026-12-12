@@ -67,3 +67,19 @@ footer { border-top: 1px solid var(--line); flex-wrap: wrap; }
   .caption h3 { font-size: 17px; }
   .section-head { align-items: flex-end; }
 }
+
+/* PR4: навигация и состояния компонентов */
+html { scroll-behavior: smooth; }
+.dropdown { position: relative; }
+.dropdown > button { border: 0; padding: 8px 0; }
+.dropdown > div { position: absolute; z-index: 3; top: 100%; left: 0; min-width: 190px; background: var(--paper); color: var(--ink); padding: 12px; box-shadow: 0 8px 20px #172f4030; }
+.dropdown > div a { display: block; padding: 8px; }
+.catalog-count { font: 12px/1.5 monospace; margin-bottom: 14px; }
+.note + .note { margin-top: 12px; }
+@media (max-width: 760px) {
+  header { flex-wrap: wrap; }
+  .menu-toggle { display: block; }
+  nav { display: none; width: 100%; align-items: flex-start; gap: 12px; }
+  nav.is-open { display: flex; flex-direction: column; }
+  .dropdown > div { position: static; box-shadow: none; }
+}

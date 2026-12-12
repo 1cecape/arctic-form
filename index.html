@@ -11,8 +11,8 @@
   <div class="page" id="top">
     <header data-js="menu">
       <a class="brand" href="#top">NORTHLINE</a>
-      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu ☰</button>
-      <nav id="nav" aria-label="Main navigation"><a href="#collection">Collection</a><a href="#lookbook">Lookbook</a><a href="#field">Field notes</a></nav>
+      <button type="button" data-menu-toggle class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+      <nav id="nav" data-menu aria-label="Main navigation"><div class="dropdown"><button type="button" data-dropdown aria-expanded="false" aria-controls="collection-menu">Collection <span aria-hidden="true">⌄</span></button><div id="collection-menu" hidden><a href="#collection">Winter series 01</a><a href="#lookbook">All jackets</a></div></div><a href="#lookbook">Lookbook</a><a href="#field">Field notes</a></nav>
     </header>
     <main>
       <section class="hero" id="collection">
@@ -26,7 +26,7 @@
       </section>
       <section class="gallery" id="lookbook" data-js="filter">
         <div class="section-head"><div><p class="label">Lookbook / Winter edition</p><h2>New collection</h2></div>
-          <button type="button" aria-controls="filters" aria-expanded="false">Filters +</button>
+          <button type="button" data-filter-toggle aria-controls="filters" aria-expanded="false">Filters +</button>
         </div>
         <div class="filters" id="filters" hidden aria-label="Filter by colour">
           <button class="is-active" type="button" aria-pressed="true" data-filter="all">All</button>
@@ -35,6 +35,7 @@
           <button type="button" aria-pressed="false" data-filter="blue">Blue</button>
           <button type="button" aria-pressed="false" data-filter="dark">Dark</button>
         </div>
+        <p class="catalog-count" data-count aria-live="polite">8 models</p>
         <div class="grid">
           <article class="card" data-color="white">
             <img src="images/aurora.jpg" alt="Aurora insulated jacket in chalk" width="103" height="159">
@@ -74,14 +75,15 @@
         <img src="images/peak.jpg" alt="Snow-covered ridge with exposed dark rock">
         <div><p class="label">Field notes / Alpine terrain</p><h2>Above the<br>snow line.</h2>
           <p>A study of mountain silhouettes, quilted volume and the colours of fresh snow.</p>
-          <div class="note" data-js="accordion">
-            <h3><button type="button" aria-controls="note-text" aria-expanded="false">Material notes <span aria-hidden="true">+</span></button></h3>
-            <p id="note-text" hidden>Horizontal baffles give each jacket its shape. Matte shells soften the outline, while silver finishes pick up the light.</p>
+          <div data-accordion data-js="accordion"><div class="note accordion-item">
+            <h3><button type="button" data-accordion-button aria-controls="note-text" aria-expanded="false">Material notes <span aria-hidden="true">+</span></button></h3>
+            <p id="note-text" data-accordion-content hidden>Horizontal baffles give each jacket its shape. Matte shells soften the outline, while silver finishes pick up the light.</p>
           </div>
+          <div class="note accordion-item"><h3><button type="button" data-accordion-button aria-controls="care-text" aria-expanded="false">Care notes <span aria-hidden="true">+</span></button></h3><p id="care-text" data-accordion-content hidden>Follow the care label of each garment. Store insulated layers dry and loosely packed.</p></div></div>
         </div>
       </section>
     </main>
-    <footer><a class="brand" href="#top">NORTHLINE ↑</a><small lang="ru" data-js-status>Проверяем подключение…</small></footer>
+    <footer><a class="brand" href="#top">NORTHLINE ↑</a><small>Winter outerwear / Series 01 · Educational concept</small></footer>
   </div>
 </body>
 </html>
