@@ -121,3 +121,20 @@ body.modal-open { overflow: hidden; }
   h1 { font-size: clamp(54px, 19vw, 100px); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* PR4 — дополнительная часть: единые интерактивные состояния. */
+button, .cta, .dropdown a { transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+.note button span, .dropdown button span { display: inline-block; transition: transform 160ms ease; }
+.dropdown button.is-open span { transform: rotate(180deg); }
+.dropdown button.is-open { color: var(--ice); }
+.dropdown a:hover { background: var(--ice); }
+button:focus-visible, a:focus-visible, [role=tabpanel]:focus-visible, input:focus-visible { outline: 3px solid #ee8426; outline-offset: 3px; }
+button, .cta { min-height: 44px; }
+.slider-controls button { min-width: 44px; }
+.slider-controls [data-slider-counter] { font: 14px/1.5 monospace; font-variant-numeric: tabular-nums; min-width: 5ch; text-align: center; }
+.cookie button:hover, header button:hover { background: var(--ice); color: var(--ink); }
+.cookie { max-height: 50dvh; overflow-y: auto; }
+@keyframes reveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.dropdown > div:not([hidden]), .guide-panel:not([hidden]), .note p:not([hidden]), .slide:not([hidden]), .modal[open], .cookie:not([hidden]) { animation: reveal 180ms ease-out; }
+@media (max-width: 760px) { nav.is-open { animation: reveal 180ms ease-out; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

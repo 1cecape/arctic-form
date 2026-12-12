@@ -28,7 +28,7 @@
         <div class="section-head"><div><p class="label">Lookbook / Winter edition</p><h2>New collection</h2></div>
           <button type="button" data-filter-toggle aria-controls="filters" aria-expanded="false">Filters +</button>
         </div>
-        <div class="filters" id="filters" hidden aria-label="Filter by colour">
+        <div class="filters" id="filters" role="group" hidden aria-label="Filter by colour">
           <button class="is-active" type="button" aria-pressed="true" data-filter="all">All</button>
           <button type="button" aria-pressed="false" data-filter="white">White</button>
           <button type="button" aria-pressed="false" data-filter="silver">Silver</button>
@@ -104,7 +104,7 @@
     </main>
     <footer><a class="brand" href="#top">NORTHLINE ↑</a><small>Winter outerwear / Series 01 · Educational concept</small></footer>
   </div>
-  <dialog class="modal" data-modal aria-labelledby="modal-title"><button type="button" class="modal-close" data-modal-close aria-label="Close dialog">×</button><p class="label">Northline / Updates</p><h2 id="modal-title">Join the list.</h2><p>Demo form — no data is sent to a server.</p><form data-form novalidate><label for="name">Name</label><input id="name" name="name" autocomplete="name" required><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><label class="consent"><input type="checkbox" name="agreement" required> I understand this is a demo form.</label><button type="submit">Submit ↗</button><p data-form-message aria-live="polite" class="form-message"></p></form></dialog>
+  <dialog class="modal" data-modal aria-labelledby="modal-title"><button type="button" class="modal-close" data-modal-close aria-label="Close dialog">×</button><p class="label">Northline / Updates</p><h2 id="modal-title">Join the list.</h2><p>Demo form — no data is sent to a server.</p><form data-form novalidate><label for="name">Name</label><input id="name" name="name" autocomplete="name" required><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><label class="consent"><input type="checkbox" name="agreement" required> I understand this is a demo form.</label><button type="submit">Submit ↗</button><p data-form-message aria-live="polite" class="form-message" role="status"></p></form></dialog>
   <aside class="cookie" data-cookie hidden aria-label="Storage notice"><div><strong>Storage notice</strong><p>This demo only remembers your acknowledgement in this browser.</p></div><button type="button" data-cookie-accept>Accept</button></aside>
 </body>
 </html>

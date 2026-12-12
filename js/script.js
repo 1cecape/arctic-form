@@ -10,6 +10,7 @@ function initMenu() {
   function dropdown(open) {
     panel.hidden = !open;
     drop.setAttribute('aria-expanded', String(open));
+    drop.classList.toggle('is-open', open);
   }
   function mobile(open) {
     menu.classList.toggle('is-open', open);
@@ -22,7 +23,7 @@ function initMenu() {
   menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => mobile(false)));
   document.addEventListener('click', e => { if (!e.target.closest('.dropdown')) dropdown(false); });
   document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape') return;
+    if (e.key !== 'Escape' || document.querySelector('[data-modal][open]')) return;
     if (!panel.hidden) { dropdown(false); drop.focus(); }
     else if (menu.classList.contains('is-open')) { mobile(false); toggle.focus(); }
   });
@@ -68,10 +69,6 @@ function initAccordion() {
     }));
   });
 }
-
-initMenu();
-initFilter();
-initAccordion();
 
 // Табы: выбранная кнопка и панель связаны одинаковым data-значением.
 function initTabs() {
@@ -138,18 +135,26 @@ function initForm() {
   form.addEventListener('submit', event => {
     event.preventDefault();
     const {name, email, agreement} = form.elements;
-    const missing = !name.value.trim() ? name : !email.value.trim() ? email : !agreement.checked ? agreement : null;
-    const badEmail = email.value.trim() && (!email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()));
-    const invalid = missing || (badEmail ? email : null);
+    const nameValue = name.value.trim();
+    const emailValue = email.value.trim();
+    const badEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue) || !email.validity.valid;
+    const invalid = !nameValue ? name : badEmail ? email : !agreement.checked ? agreement : null;
+    const feedback = !nameValue ? 'Enter your name.' : !emailValue ? 'Enter your email address.' : badEmail ? 'Enter a valid email address.' : 'Confirm the acknowledgement.';
     [name, email, agreement].forEach(field => field.setAttribute('aria-invalid', String(field === invalid)));
     message.classList.toggle('is-error', Boolean(invalid));
     message.classList.toggle('is-success', !invalid);
     if (invalid) {
-      message.textContent = missing ? 'Complete all fields and confirm the acknowledgement.' : 'Enter a valid email address.';
+      message.textContent = feedback;
       invalid.focus(); return;
     }
     message.textContent = `Thank you, ${name.value.trim()}! Demo validation passed; nothing was sent.`;
     form.reset();
+  });
+  // При повторном вводе убираю устаревшие сообщения и отметки ошибок.
+  form.addEventListener('input', event => {
+    event.target.removeAttribute('aria-invalid');
+    message.textContent = '';
+    message.classList.remove('is-error', 'is-success');
   });
 }
 
@@ -163,9 +168,13 @@ function initCookie() {
   banner.querySelector('[data-cookie-accept]').addEventListener('click', () => {
     try { localStorage.setItem(key, 'yes'); } catch { /* Still close the notice. */ }
     banner.hidden = true;
+    document.querySelector('.brand')?.focus();
   });
 }
 
+initMenu();
+initFilter();
+initAccordion();
 initTabs();
 initSlider();
 initModal();
