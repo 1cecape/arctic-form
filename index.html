@@ -82,8 +82,29 @@
           <div class="note accordion-item"><h3><button type="button" data-accordion-button aria-controls="care-text" aria-expanded="false">Care notes <span aria-hidden="true">+</span></button></h3><p id="care-text" data-accordion-content hidden>Follow the care label of each garment. Store insulated layers dry and loosely packed.</p></div></div>
         </div>
       </section>
+      <section class="details" id="details" data-tabs>
+        <div class="section-head"><div><p class="label">Series 01 / Guide</p><h2>Built for winter.</h2></div></div>
+        <div class="tab-list" role="tablist" aria-label="Collection guide">
+          <button type="button" role="tab" class="is-active" id="tab-layer" aria-selected="true" aria-controls="panel-layer" data-tab="layer">Layering</button>
+          <button type="button" role="tab" id="tab-fit" aria-selected="false" aria-controls="panel-fit" tabindex="-1" data-tab="fit">Fit</button>
+          <button type="button" role="tab" id="tab-care" aria-selected="false" aria-controls="panel-care" tabindex="-1" data-tab="care">Care</button>
+        </div>
+        <div class="guide-panel" role="tabpanel" id="panel-layer" aria-labelledby="tab-layer" data-panel="layer" tabindex="0"><h3>01 / Layering</h3><p>Combine a base layer, a warm midlayer and an outer jacket for flexible winter styling.</p></div>
+        <div class="guide-panel" role="tabpanel" id="panel-fit" aria-labelledby="tab-fit" data-panel="fit" tabindex="0" hidden><h3>02 / Fit</h3><p>Choose enough room for a midlayer and unrestricted arm movement. This is a conceptual collection, not a size chart.</p></div>
+        <div class="guide-panel" role="tabpanel" id="panel-care" aria-labelledby="tab-care" data-panel="care" tabindex="0" hidden><h3>03 / Care</h3><p>Check the individual care label before washing. Let outerwear dry fully before storing.</p></div>
+      </section>
+      <section class="feature" aria-label="Featured looks" data-slider>
+        <div><p class="label">Selected looks / 01–03</p><h2>Cold palette.</h2></div>
+        <article class="slide" data-slide><img src="images/aurora.jpg" alt="Aurora jacket in chalk"><div><p class="label">01 / Chalk</p><h3>Aurora</h3><p>A light silhouette inspired by fresh snow.</p></div></article>
+        <article class="slide" data-slide hidden><img src="images/cirrus.jpg" alt="Cirrus jacket in silver"><div><p class="label">02 / Silver</p><h3>Cirrus</h3><p>A silver finish with a cool, reflective look.</p></div></article>
+        <article class="slide" data-slide hidden><img src="images/icefall.jpg" alt="Icefall jacket in steel blue"><div><p class="label">03 / Steel</p><h3>Icefall</h3><p>A blue-grey tone drawn from glacial terrain.</p></div></article>
+        <div class="slider-controls"><button type="button" data-slider-prev aria-label="Previous look">←</button><span data-slider-counter aria-live="polite">1 / 3</span><button type="button" data-slider-next aria-label="Next look">→</button></div>
+      </section>
+      <section class="signup"><div><p class="label">Northline / Updates</p><h2>Stay in the loop.</h2><p>Explore the next concept collection.</p></div><button type="button" data-modal-open>Join the list ↗</button></section>
     </main>
     <footer><a class="brand" href="#top">NORTHLINE ↑</a><small>Winter outerwear / Series 01 · Educational concept</small></footer>
   </div>
+  <dialog class="modal" data-modal aria-labelledby="modal-title"><button type="button" class="modal-close" data-modal-close aria-label="Close dialog">×</button><p class="label">Northline / Updates</p><h2 id="modal-title">Join the list.</h2><p>Demo form — no data is sent to a server.</p><form data-form novalidate><label for="name">Name</label><input id="name" name="name" autocomplete="name" required><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><label class="consent"><input type="checkbox" name="agreement" required> I understand this is a demo form.</label><button type="submit">Submit ↗</button><p data-form-message aria-live="polite" class="form-message"></p></form></dialog>
+  <aside class="cookie" data-cookie hidden aria-label="Storage notice"><div><strong>Storage notice</strong><p>This demo only remembers your acknowledgement in this browser.</p></div><button type="button" data-cookie-accept>Accept</button></aside>
 </body>
 </html>

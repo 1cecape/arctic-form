@@ -72,3 +72,102 @@ function initAccordion() {
 initMenu();
 initFilter();
 initAccordion();
+
+// Табы: выбранная кнопка и панель связаны одинаковым data-значением.
+function initTabs() {
+  document.querySelectorAll('[data-tabs]').forEach(block => {
+    const tabs = [...block.querySelectorAll('[data-tab]')];
+    const panels = [...block.querySelectorAll('[data-panel]')];
+    function activate(tab) {
+      tabs.forEach(item => {
+        const active = item === tab;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-selected', String(active));
+        item.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach(panel => { panel.hidden = panel.dataset.panel !== tab.dataset.tab; });
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => activate(tab));
+      tab.addEventListener('keydown', e => {
+        const index = {ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1}[e.key];
+        if (index === undefined) return;
+        e.preventDefault(); activate(tabs[index]); tabs[index].focus();
+      });
+    });
+  });
+}
+
+function initSlider() {
+  document.querySelectorAll('[data-slider]').forEach(block => {
+    const slides = [...block.querySelectorAll('[data-slide]')];
+    if (!slides.length) return;
+    let index = 0;
+    function show(next) {
+      index = (next + slides.length) % slides.length;
+      slides.forEach((slide, i) => { slide.hidden = i !== index; });
+      block.querySelector('[data-slider-counter]').textContent = `${index + 1} / ${slides.length}`;
+    }
+    block.querySelector('[data-slider-prev]').addEventListener('click', () => show(index - 1));
+    block.querySelector('[data-slider-next]').addEventListener('click', () => show(index + 1));
+    show(0);
+  });
+}
+
+function initModal() {
+  const modal = document.querySelector('[data-modal]');
+  if (!modal) return;
+  let opener;
+  document.querySelectorAll('[data-modal-open]').forEach(button => button.addEventListener('click', () => {
+    opener = button;
+    modal.showModal();
+    document.body.classList.add('modal-open');
+  }));
+  modal.querySelector('[data-modal-close]').addEventListener('click', () => modal.close());
+  modal.addEventListener('click', e => {
+    const r = modal.getBoundingClientRect();
+    if (e.target === modal && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) modal.close();
+  });
+  modal.addEventListener('close', () => { document.body.classList.remove('modal-open'); opener?.focus(); });
+}
+
+function initForm() {
+  const form = document.querySelector('[data-form]');
+  if (!form) return;
+  const message = form.querySelector('[data-form-message]');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const {name, email, agreement} = form.elements;
+    const missing = !name.value.trim() ? name : !email.value.trim() ? email : !agreement.checked ? agreement : null;
+    const badEmail = email.value.trim() && (!email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()));
+    const invalid = missing || (badEmail ? email : null);
+    [name, email, agreement].forEach(field => field.setAttribute('aria-invalid', String(field === invalid)));
+    message.classList.toggle('is-error', Boolean(invalid));
+    message.classList.toggle('is-success', !invalid);
+    if (invalid) {
+      message.textContent = missing ? 'Complete all fields and confirm the acknowledgement.' : 'Enter a valid email address.';
+      invalid.focus(); return;
+    }
+    message.textContent = `Thank you, ${name.value.trim()}! Demo validation passed; nothing was sent.`;
+    form.reset();
+  });
+}
+
+function initCookie() {
+  const banner = document.querySelector('[data-cookie]');
+  if (!banner) return;
+  const key = 'northline-notice-accepted';
+  let accepted = false;
+  try { accepted = localStorage.getItem(key) === 'yes'; } catch { /* Storage can be disabled. */ }
+  banner.hidden = accepted;
+  banner.querySelector('[data-cookie-accept]').addEventListener('click', () => {
+    try { localStorage.setItem(key, 'yes'); } catch { /* Still close the notice. */ }
+    banner.hidden = true;
+  });
+}
+
+initTabs();
+initSlider();
+initModal();
+initForm();
+initCookie();
